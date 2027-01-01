@@ -66,3 +66,15 @@ jobs:
           IMASTER_CONTRASENA: ${{ secrets.IMASTER_CONTRASENA }}
         run: |
           python main.py
+
+            # ==========================================
+      # GUARDAR CAPTURA DE DIAGNÓSTICO
+      # ==========================================
+      - name: Guardar captura de diagnóstico
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-imaster
+          path: diagnostico_login.png
+          if-no-files-found: warn
+          retention-days: 3
