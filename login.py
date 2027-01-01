@@ -44,8 +44,40 @@ def iniciar_navegador():
     print("Iniciando sesión...")
     page.locator("#submitDataverify").click()
 
-    page.wait_for_load_state("networkidle")
+print("Esperando respuesta de iMaster...")
 
-    print("Login exitoso.")
+page.wait_for_load_state(
+    "networkidle",
+    timeout=60000
+)
+
+page.wait_for_timeout(5000)
+
+print("====================================")
+print("DIAGNÓSTICO DESPUÉS DEL LOGIN")
+print("====================================")
+
+print("URL:", page.url)
+print("Título:", page.title())
+
+print("Monitoring encontrado:",
+      page.get_by_text("Monitoring", exact=True).count())
+
+print("Contenido visible:")
+
+try:
+    print(page.locator("body").inner_text()[:5000])
+except Exception as e:
+    print("No se pudo leer el contenido:", e)
+
+page.screenshot(
+    path="diagnostico_login.png",
+    full_page=True
+)
+
+print("Captura guardada: diagnostico_login.png")
+print("====================================")
+
+print("Login procesado.")
 
     return playwright, browser, context, page
