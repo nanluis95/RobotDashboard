@@ -95,8 +95,41 @@ def abrir_reporte_online(page):
     print("REPORTE ONLINE")
     print("====================================")
 
-    print("Abriendo Monitoring...")
-    page.get_by_text("Monitoring", exact=True).click()
+    print("====================================")
+print("DIAGNÓSTICO DE PANTALLA IMÁSTER")
+print("====================================")
+
+print("URL actual:", page.url)
+print("Título:", page.title())
+
+print("Frames detectados:")
+
+for i, frame in enumerate(page.frames):
+    print(f"Frame {i}: {frame.url}")
+
+print("Buscando texto Monitoring...")
+
+print(
+    "Coincidencias en página principal:",
+    page.get_by_text("Monitoring", exact=True).count()
+)
+
+print("Texto visible en pantalla:")
+
+try:
+    texto = page.locator("body").inner_text(timeout=15000)
+    print(texto[:12000])
+except Exception as e:
+    print("No se pudo leer el contenido:", e)
+
+print("====================================")
+print("FIN DEL DIAGNÓSTICO")
+print("====================================")
+
+raise Exception(
+    "Diagnóstico detenido intencionalmente. "
+    "No se modificó la navegación."
+)
     page.wait_for_load_state("networkidle")
 
     print("Abriendo Agile Report...")
