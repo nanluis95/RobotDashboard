@@ -46,10 +46,13 @@ def iniciar_navegador():
 
 print("Esperando respuesta de iMaster...")
 
-page.wait_for_load_state(
-    "networkidle",
-    timeout=60000
-)
+try:
+    page.wait_for_load_state(
+        "networkidle",
+        timeout=60000
+    )
+except TimeoutError:
+    print("La página no llegó a networkidle. Continuando diagnóstico...")
 
 page.wait_for_timeout(5000)
 
@@ -60,12 +63,13 @@ print("====================================")
 print("URL:", page.url)
 print("Título:", page.title())
 
-print("Monitoring encontrado:",
-      page.get_by_text("Monitoring", exact=True).count())
-
-print("Contenido visible:")
+print(
+    "Monitoring encontrado:",
+    page.get_by_text("Monitoring", exact=True).count()
+)
 
 try:
+    print("Contenido visible:")
     print(page.locator("body").inner_text()[:5000])
 except Exception as e:
     print("No se pudo leer el contenido:", e)
@@ -79,5 +83,3 @@ print("Captura guardada: diagnostico_login.png")
 print("====================================")
 
 print("Login procesado.")
-
-    return playwright, browser, context, page
